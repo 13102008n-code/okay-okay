@@ -4,12 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>hapi birdthday💐</title>
+<title>hapi birdthday💐 - Khu vườn sau cơn mưa</title>
 <!-- Google Fonts hỗ trợ tiếng Việt: Dancing Script & Caveat/Patrick Hand cho chữ viết tay -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
+/* ===== YÊU CẦU QUAY NGANG MÀN HÌNH (CHỈ ĐIỆN THOẠI) ===== */
 #rotateOverlay {
     position: fixed;
     inset: 0;
@@ -87,6 +88,8 @@
 #btnLockLandscape:active {
     transform: scale(0.95);
 }
+
+/* Nút nhỏ bật/xoay ngang ở góc khi đang dùng điện thoại */
 #rotateHintBtn {
     display: none;
     position: fixed;
@@ -104,6 +107,7 @@
     backdrop-filter: blur(4px);
 }
 
+/* ===== PHẦN CAPTCHA ===== */
 #gdcap {
     position: fixed;
     inset: 0;
@@ -245,6 +249,7 @@
     }
 }
 
+/* ===== PHẦN KHU VƯỜN SAU CƠN MƯA ===== */
 * {
     margin: 0;
     padding: 0;
@@ -271,6 +276,7 @@ body {
     background: linear-gradient(to bottom, #83c9ec, #d9eddf);
 }
 
+/* Mặt trời */
 .sun {
     position: absolute;
     width: 95px;
@@ -291,6 +297,7 @@ body {
     transform: translateY(0) scale(1);
 }
 
+/* Mây */
 .cloud {
     position: absolute;
     top: 13%;
@@ -625,6 +632,32 @@ body {
     object-fit: contain;
 }
 
+/* ===== OVERLAY VIDEO THUẦN (KHÔNG NÚT, KHÔNG ĐIỀU KHIỂN) ===== */
+.pure-video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    user-select: none;
+}
+
+.pure-video-overlay.show {
+    display: flex;
+}
+
+.pure-video-overlay video {
+    width: 100vw;
+    height: 100dvh;
+    object-fit: contain;
+    display: block;
+    background: #000;
+    pointer-events: none;
+}
+
 /* ===== PHẦN THIỆP 1, THIỆP 2, HỘP QUÀ ===== */
 .card-overlay {
     position: fixed;
@@ -651,20 +684,21 @@ body {
 
 .letter-card {
     position: relative;
-    width: min(94vw, 880px);
-    min-height: min(86dvh, 520px);
-    max-height: 92dvh;
+    width: min(96vw, 1080px);
+    aspect-ratio: 16 / 9;
+    max-width: 96vw;
+    max-height: 94dvh;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-    background-size: cover;
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: clamp(18px, 4vw, 38px) clamp(20px, 6vw, 56px);
+    padding: clamp(14px, 3vw, 32px) clamp(24px, 6.5vw, 72px);
 }
 
 #card1 {
@@ -677,10 +711,10 @@ body {
 
 .letter-content-wrap {
     width: 100%;
-    max-width: 720px;
-    max-height: 76dvh;
+    max-width: 780px;
+    max-height: 82%;
     overflow-y: auto;
-    padding: 8px 10px;
+    padding: 6px 12px;
     scrollbar-width: thin;
 }
 
@@ -766,6 +800,7 @@ body {
 
 /* ===== PHẦN HỘP QUÀ ===== */
 .gift-stage {
+    position: relative;
     width: min(94vw, 680px);
     max-height: 92dvh;
     background: radial-gradient(circle at top, #fff7ed, #fde68a 55%, #f59e0b 140%);
@@ -1018,6 +1053,16 @@ body {
     </div>
 </div>
 
+<!-- VIDEO THUẦN SAU KHI ĐỌC XONG (TRƯỚC HỘP QUÀ) -->
+<div class="pure-video-overlay" id="wellVideoOverlay" aria-hidden="true">
+    <video
+        id="wellVideo"
+        src="https://raw.githubusercontent.com/13102008n-code/okay-okay/main/wellwellwell.mp4"
+        playsinline
+        preload="auto">
+    </video>
+</div>
+
 <!-- HỘP QUÀ -->
 <div class="card-overlay" id="giftOverlay" aria-hidden="true">
     <div class="gift-stage">
@@ -1037,6 +1082,16 @@ body {
             </a>
         </div>
     </div>
+</div>
+
+<!-- VIDEO THUẦN KHI MỞ HỘP QUÀ (CHE HỘP QUÀ, KHÔNG NÚT GÌ HẾT) -->
+<div class="pure-video-overlay" id="jscVideoOverlay" aria-hidden="true">
+    <video
+        id="jscVideo"
+        src="https://raw.githubusercontent.com/13102008n-code/okay-okay/main/jsc.mp4"
+        playsinline
+        preload="auto">
+    </video>
 </div>
 
 <script>
@@ -1310,7 +1365,7 @@ function stopRain() {
     counter.textContent = "🌸 24 bông hoa đã nở!";
 }
 
-/* ===== SCRIPT VIDEO + SKIP AD + THIỆP 1 + THIỆP 2 + HỘP QUÀ ===== */
+/* ===== SCRIPT VIDEO + SKIP AD + THIỆP 1 + THIỆP 2 + VIDEO THUẦN + HỘP QUÀ ===== */
 const videoOverlay = document.getElementById("videoOverlay");
 const birthdayVideo = document.getElementById("birthdayVideo");
 const videoCard = document.getElementById("videoCard");
@@ -1329,10 +1384,16 @@ const card2TextEl = document.getElementById("card2Text");
 const card2Actions = document.getElementById("card2Actions");
 const btnDoneReading2 = document.getElementById("btnDoneReading2");
 
+const wellVideoOverlay = document.getElementById("wellVideoOverlay");
+const wellVideo = document.getElementById("wellVideo");
+
 const giftOverlay = document.getElementById("giftOverlay");
 const giftBoxBtn = document.getElementById("giftBoxBtn");
 const giftHintText = document.getElementById("giftHintText");
 const giftReveal = document.getElementById("giftReveal");
+
+const jscVideoOverlay = document.getElementById("jscVideoOverlay");
+const jscVideo = document.getElementById("jscVideo");
 
 const CARD1_MESSAGE = `To Canvanila,
 Sinh nhật vui vẻ nhé, ý là làm đến đây rồi nhưng mà mình chả biết nói gì nữa, đại khái là mình đang ăn gian chữ để trông cái lời chúc nó có tâm một tí 🫰🏻mong bạn không chê (kệ bạn i don't care), anw chúc bạn tuổi mới và năm mới có thêm nhiều niềm vui, gặp được nhiều may mắn và luôn khoẻ mạnh để có thể thực hiện những mong muốn của bản thân, chúc bạn thuận lợi tốt nghiệp, có nhiều tiền, sớm thành đại gia, luôn hạnh phúc bên những người thân yêu nhé, hapi birthday, Merry Christmas, hapi niu dia ✨🌟💝💞💖💌
@@ -1344,6 +1405,7 @@ Từ Zăng siêu tốt bụng đáng yêu cte s1 tgioi 🌟`;
 
 let videoTimer = null;
 let isSkipping = false;
+let isOpeningGift = false;
 
 function fitVideoCardToAspect() {
     if (!birthdayVideo || !videoCard) return;
@@ -1451,12 +1513,52 @@ function typeWords(container, text, actionsEl, delayMs = 95) {
     step();
 }
 
+
+const letterAspectCache = {};
+function fitLetterCardToImage(cardId, url) {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+    function applyRatio(ratio) {
+        const maxW = window.innerWidth * 0.96;
+        const maxH = window.innerHeight * 0.94;
+        let w = Math.min(maxW, 1120);
+        let h = w / ratio;
+        if (h > maxH) {
+            h = maxH;
+            w = h * ratio;
+        }
+        card.style.aspectRatio = 'auto';
+        card.style.width = Math.round(w) + 'px';
+        card.style.height = Math.round(h) + 'px';
+    }
+    if (letterAspectCache[url]) {
+        applyRatio(letterAspectCache[url]);
+        return;
+    }
+    const img = new Image();
+    img.onload = () => {
+        const ratio = img.naturalWidth / img.naturalHeight || (16 / 9);
+        letterAspectCache[url] = ratio;
+        applyRatio(ratio);
+    };
+    img.src = url;
+}
+window.addEventListener('resize', () => {
+    if (card1Overlay.classList.contains('show')) {
+        fitLetterCardToImage('card1', 'https://raw.githubusercontent.com/13102008n-code/okay-okay/main/thiep1.png');
+    }
+    if (card2Overlay.classList.contains('show')) {
+        fitLetterCardToImage('card2', 'https://raw.githubusercontent.com/13102008n-code/okay-okay/main/thiep2.png');
+    }
+});
+
 function openCard1() {
     videoOverlay.classList.remove("show");
     videoOverlay.setAttribute("aria-hidden", "true");
     card1Overlay.classList.add("show");
     card1Overlay.setAttribute("aria-hidden", "false");
     typeWords(card1TextEl, CARD1_MESSAGE, card1Actions, 90);
+    fitLetterCardToImage('card1', 'https://raw.githubusercontent.com/13102008n-code/okay-okay/main/thiep1.png');
 }
 
 function openCard2() {
@@ -1465,6 +1567,7 @@ function openCard2() {
     card2Overlay.classList.add("show");
     card2Overlay.setAttribute("aria-hidden", "false");
     typeWords(card2TextEl, CARD2_MESSAGE, card2Actions, 85);
+    fitLetterCardToImage('card2', 'https://raw.githubusercontent.com/13102008n-code/okay-okay/main/thiep2.png');
 }
 
 function openGift() {
@@ -1476,6 +1579,33 @@ function openGift() {
     giftOverlay.setAttribute("aria-hidden", "false");
 }
 
+function playWellVideoThenGift() {
+    card1Overlay.classList.remove("show");
+    card1Overlay.setAttribute("aria-hidden", "true");
+    card2Overlay.classList.remove("show");
+    card2Overlay.setAttribute("aria-hidden", "true");
+
+    wellVideoOverlay.classList.add("show");
+    wellVideoOverlay.setAttribute("aria-hidden", "false");
+
+    if (wellVideo) {
+        wellVideo.currentTime = 0;
+        wellVideo.muted = false;
+        wellVideo.play().catch(() => {
+            wellVideo.muted = true;
+            wellVideo.play().catch(() => {});
+        });
+    }
+}
+
+if (wellVideo) {
+    wellVideo.addEventListener("ended", () => {
+        wellVideoOverlay.classList.remove("show");
+        wellVideoOverlay.setAttribute("aria-hidden", "true");
+        openGift();
+    });
+}
+
 if (birthdayVideo) {
     birthdayVideo.addEventListener("loadedmetadata", fitVideoCardToAspect);
     birthdayVideo.addEventListener("ended", openCard1);
@@ -1483,17 +1613,35 @@ if (birthdayVideo) {
 window.addEventListener("resize", fitVideoCardToAspect);
 
 if (btnViewV2) btnViewV2.addEventListener("click", openCard2);
-if (btnDoneReading1) btnDoneReading1.addEventListener("click", openGift);
-if (btnDoneReading2) btnDoneReading2.addEventListener("click", openGift);
+if (btnDoneReading1) btnDoneReading1.addEventListener("click", playWellVideoThenGift);
+if (btnDoneReading2) btnDoneReading2.addEventListener("click", playWellVideoThenGift);
 
 if (giftBoxBtn) {
     giftBoxBtn.addEventListener("click", () => {
-        if (giftBoxBtn.classList.contains("opened")) return;
+        if (giftBoxBtn.classList.contains("opened") || isOpeningGift) return;
+        isOpeningGift = true;
         giftBoxBtn.classList.add("opened");
         if (giftHintText) giftHintText.style.display = "none";
-        setTimeout(() => {
-            giftReveal.classList.add("show");
-        }, 450);
+
+        jscVideoOverlay.classList.add("show");
+        jscVideoOverlay.setAttribute("aria-hidden", "false");
+
+        if (jscVideo) {
+            jscVideo.currentTime = 0;
+            jscVideo.muted = false;
+            jscVideo.play().catch(() => {
+                jscVideo.muted = true;
+                jscVideo.play().catch(() => {});
+            });
+        }
+    });
+}
+
+if (jscVideo) {
+    jscVideo.addEventListener("ended", () => {
+        jscVideoOverlay.classList.remove("show");
+        jscVideoOverlay.setAttribute("aria-hidden", "true");
+        giftReveal.classList.add("show");
     });
 }
 
